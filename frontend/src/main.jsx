@@ -26,6 +26,7 @@ import {
   Menu,
   BookMarked,
 } from "lucide-react";
+import { dateLabel } from "./date.js";
 import "./style.css";
 
 const idioma = (x) =>
@@ -58,10 +59,6 @@ const categoria = (x) =>
     "hardcover-fiction": "Ficção · capa dura",
     "hardcover-nonfiction": "Não ficção · capa dura",
   })[x] || x;
-const dateLabel = (x) =>
-  x
-    ? new Date(x.slice(0, 10) + "T12:00:00").toLocaleDateString("pt-BR")
-    : "Não informada";
 const score = (x) =>
   x == null
     ? null
@@ -187,7 +184,6 @@ function BookCard({ book }) {
       </div>
       <h3>{book.titulo}</h3>
       <p>{book.autores || "Autoria não informada"}</p>
-      <span className="card-link">Conhecer o livro</span>
     </Link>
   );
 }
@@ -251,9 +247,7 @@ function Layout() {
               Autores
             </NavLink>
           </nav>
-          <span className="academic">
-            Literatura, dados e descobertas<span>UFRJ · Banco de Dados I</span>
-          </span>
+          <span className="academic">UFRJ · Banco de Dados I</span>
         </div>
       </header>
       <main id="conteudo">
@@ -280,15 +274,32 @@ function Layout() {
             <Link className="footer-brand" to="/">
               entrelinhas
             </Link>
-            <p>Um catálogo para explorar. Uma leitura para descobrir.</p>
           </div>
           <div>
-            <strong>Fontes que dão vida ao catálogo</strong>
-            <p>Open Library · The New York Times Books API</p>
+            <strong>Fontes de dados</strong>
+            <p className="footer-sources">
+              <a
+                href="https://openlibrary.org/developers/api"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open Library
+                <span className="sr-only"> (abre em nova aba)</span>
+              </a>
+              {" · "}
+              <a
+                href="https://developer.nytimes.com/docs/books-product/1/overview"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                The New York Times Books API
+                <span className="sr-only"> (abre em nova aba)</span>
+              </a>
+            </p>
             <small>
               Projeto acadêmico · UFRJ · ICP489 · 2026.2
-              <br />
-              Os dados representam uma amostra das fontes.
+              <br />O catálogo contém uma amostra das fontes; as quantidades se
+              referem aos dados cadastrados.
             </small>
           </div>
         </div>
@@ -328,19 +339,8 @@ function Catalog() {
       <section className="hero">
         <div className="container hero-inner">
           <div className="hero-copy">
-            <span className="eyebrow">
-              <span className="tiny-line" />
-              UM CATÁLOGO, MUITAS DESCOBERTAS
-            </span>
-            <h1>
-              Sua próxima leitura,
-              <br />
-              <em>entre as linhas.</em>
-            </h1>
-            <p>
-              Explore histórias, encontre novos autores e descubra os livros que
-              chegaram às listas de mais vendidos.
-            </p>
+            <h1>Catálogo literário</h1>
+            <p>Consulte livros, autores e listas de mais vendidos.</p>
             <div className="hero-links">
               <a className="button light" href="#catalogo">
                 <Search size={17} />
@@ -353,24 +353,18 @@ function Catalog() {
           </div>
           <div className="hero-art" aria-hidden="true">
             <span className="art-circle" />
-            <div className="art-quote">
-              Cada livro abre
-              <br />
-              uma nova perspectiva.
-            </div>
             {state.data?.items?.slice(0, 3).map((b, i) => (
               <div className={"hero-book hb-" + i} key={b.id_livro}>
                 <Cover book={b} />
               </div>
             ))}
-            <span className="art-bottom">HISTÓRIAS QUE SE CONECTAM</span>
           </div>
         </div>
       </section>
       <div className="container">
         <div className="stats-strip">
           {[
-            ["livros", "Obras para explorar", BookOpen],
+            ["livros", "Livros no catálogo", BookOpen],
             ["autores", "Autores no catálogo", Users],
             ["edicoes", "Edições cadastradas", BookMarked],
             ["listas", "Listas de best-sellers", ListOrdered],
@@ -389,13 +383,8 @@ function Catalog() {
         <section className="catalog-section" id="catalogo">
           <div className="section-heading">
             <div>
-              <span className="eyebrow dark">SUA ESTANTE COMEÇA AQUI</span>
-              <h2>Encontre uma nova história</h2>
+              <h2>Livros</h2>
             </div>
-            <span className="section-note">
-              <Globe size={15} />
-              Literatura de diferentes lugares
-            </span>
           </div>
           <div className="tabs" role="group" aria-label="Forma de explorar">
             {tabs.map(([key, label]) => (
@@ -438,7 +427,7 @@ function Catalog() {
                   }
                   placeholder={
                     mode === "assunto"
-                      ? "Qual assunto desperta sua curiosidade?"
+                      ? "Busque um assunto…"
                       : "Busque um livro pelo título…"
                   }
                   value={input}
@@ -528,14 +517,12 @@ function Catalog() {
         <aside className="collection-note">
           <BookOpen size={25} />
           <div>
-            <strong>Um recorte do universo literário</strong>
+            <strong>Sobre os dados</strong>
             <p>
-              Este catálogo reúne uma amostra real da Open Library e das listas
-              do NYT. Os filtros exploram os dados cadastrados, e novas obras
-              podem ampliar a coleção.
+              Este catálogo reúne uma amostra da Open Library e das listas do
+              NYT. Os filtros consultam os dados cadastrados.
             </p>
           </div>
-          <span>LEIA. EXPLORE. DESCUBRA.</span>
         </aside>
       </div>
     </>
@@ -559,12 +546,8 @@ function Rankings() {
   return (
     <div className="container page">
       <div className="page-intro">
-        <span className="eyebrow dark">HISTÓRIAS EM DESTAQUE</span>
         <h1>Nas listas de mais vendidos</h1>
-        <p>
-          Explore os livros que marcaram presença nas publicações do The New
-          York Times.
-        </p>
+        <p>Livros presentes nas listas do The New York Times.</p>
       </div>
       <div className="ranking-filters">
         <label>
@@ -683,9 +666,8 @@ function Authors() {
   return (
     <div className="container page">
       <div className="page-intro">
-        <span className="eyebrow dark">POR TRÁS DE CADA HISTÓRIA</span>
-        <h1>Encontre sua próxima voz favorita</h1>
-        <p>Conheça os autores e as obras disponíveis nesta coleção.</p>
+        <h1>Autores</h1>
+        <p>Autores e obras disponíveis no catálogo.</p>
       </div>
       <DataState state={state}>
         {(data) => {
@@ -758,7 +740,7 @@ function Authors() {
                           <small>
                             {a.qtd_livros
                               ? `${a.qtd_livros} ${a.qtd_livros === 1 ? "obra disponível" : "obras disponíveis"}`
-                              : "Sem obras nesta amostra"}
+                              : "Sem obras cadastradas"}
                           </small>
                         </span>
                         <span className="count-badge">{a.qtd_livros}</span>
@@ -792,8 +774,7 @@ function Authors() {
                             </div>
                           ) : (
                             <p className="muted">
-                              Este autor está cadastrado, mas ainda não possui
-                              obras associadas nesta amostra.
+                              Nenhuma obra cadastrada para este autor.
                             </p>
                           )
                         }
@@ -802,8 +783,7 @@ function Authors() {
                   ) : (
                     <>
                       <Users size={34} />
-                      <h2>Uma história começa com quem a escreve.</h2>
-                      <p>Selecione um autor para explorar seus livros.</p>
+                      <p>Selecione um autor para ver seus livros.</p>
                       <div className="author-chart">
                         <strong>Mais obras na coleção</strong>
                         {data.items.slice(0, 5).map((a) => (
@@ -859,9 +839,6 @@ function Detail() {
                   <Cover book={b} />
                 </div>
                 <div className="detail-copy">
-                  <span className="eyebrow dark">
-                    UMA OBRA, MUITAS POSSIBILIDADES
-                  </span>
                   <h1>{b.titulo}</h1>
                   <div className="detail-authors">
                     {data.autores.length
@@ -884,7 +861,10 @@ function Detail() {
                       <span>
                         <Star size={18} fill="currentColor" />
                         <strong>{score(b.avaliacao_media)}</strong>
-                        <small>{b.qtd_avaliacoes} avaliações</small>
+                        <small>
+                          {b.qtd_avaliacoes}{" "}
+                          {b.qtd_avaliacoes === 1 ? "avaliação" : "avaliações"}
+                        </small>
                       </span>
                     ) : (
                       <span className="muted">Avaliação não disponível</span>
@@ -893,9 +873,7 @@ function Detail() {
                       <BookMarked size={18} />
                       <strong>{data.edicoes.length}</strong>
                       <small>
-                        {data.edicoes.length === 1
-                          ? "edição nesta amostra"
-                          : "edições nesta amostra"}
+                        {data.edicoes.length === 1 ? "edição" : "edições"}
                       </small>
                     </span>
                   </div>
@@ -908,8 +886,8 @@ function Detail() {
                   </div>
                   {b.data_primeira_publicacao && (
                     <p className="source-date">
-                      Primeira publicação informada na fonte:{" "}
-                      {b.data_primeira_publicacao}
+                      Primeira publicação:{" "}
+                      {dateLabel(b.data_primeira_publicacao)}
                     </p>
                   )}
                   <div className="subject-tags">
@@ -933,9 +911,6 @@ function Detail() {
               <section className="editions-section">
                 <div className="section-heading">
                   <div>
-                    <span className="eyebrow dark">
-                      A MESMA HISTÓRIA, OUTROS FORMATOS
-                    </span>
                     <h2>Edições no catálogo</h2>
                   </div>
                 </div>
@@ -963,7 +938,7 @@ function Detail() {
                               </span>
                             </td>
                             <td>{e.editoras || "Não informada"}</td>
-                            <td>{e.data_publicacao || "Não informada"}</td>
+                            <td>{dateLabel(e.data_publicacao)}</td>
                             <td>{e.qtd_paginas ?? "Não informado"}</td>
                             <td className="isbn">{e.isbn}</td>
                           </tr>
@@ -973,14 +948,13 @@ function Detail() {
                   </div>
                 ) : (
                   <Notice title="Nenhuma edição cadastrada">
-                    Ainda não há edições desta obra na amostra.
+                    Nenhuma edição cadastrada para esta obra.
                   </Notice>
                 )}
               </section>
               <section className="related-section">
                 <div className="section-heading">
                   <div>
-                    <span className="eyebrow dark">CONTINUE A DESCOBERTA</span>
                     <h2>Outros livros destes autores</h2>
                   </div>
                 </div>
@@ -988,7 +962,7 @@ function Detail() {
                   {(r) => (
                     <Grid
                       items={r.items}
-                      empty="Ainda não há outras obras dos mesmos autores cadastradas nesta amostra."
+                      empty="Nenhum outro livro destes autores cadastrado."
                     />
                   )}
                 </DataState>

@@ -3,6 +3,17 @@ Set-Location -LiteralPath $PSScriptRoot
 $python = Join-Path $PSScriptRoot '.venv\Scripts\python.exe'
 if (-not (Test-Path -LiteralPath $python)) { throw 'Ambiente Python ausente. Siga a instalacao inicial no README.md.' }
 if (-not (Test-Path -LiteralPath 'backend\.env')) { throw 'Preencha backend/.env conforme o README antes de iniciar.' }
+if (Test-Path -LiteralPath '.runtime\compose.yaml') {
+    & docker info --format '{{.ServerVersion}}' *> $null
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host 'Iniciando o Docker Desktop...'
+        & docker desktop start
+        if ($LASTEXITCODE -ne 0) { throw 'Nao foi possivel iniciar o Docker Desktop.' }
+    }
+    Write-Host 'Preparando o MySQL local do catalogo (porta 3307)...'
+    & docker compose -f .runtime/compose.yaml up -d --wait --wait-timeout 180
+    if ($LASTEXITCODE -ne 0) { throw 'O MySQL do catalogo nao iniciou. Confira o Docker Desktop.' }
+}
 if ((Test-Path -LiteralPath '.runtime\mysql\data\auto.cnf') -and -not (Get-NetTCPConnection -LocalPort 3307 -State Listen -ErrorAction SilentlyContinue)) {
     $mysql = Join-Path $env:ProgramFiles 'MySQL\MySQL Server 8.4\bin\mysqld.exe'
     if (-not (Test-Path -LiteralPath $mysql)) { throw 'MySQL 8.4 nao encontrado no caminho padrao.' }
