@@ -9,7 +9,17 @@ if ((Test-Path -LiteralPath '.runtime\mysql\data\auto.cnf') -and -not (Get-NetTC
     Write-Host 'Iniciando o MySQL separado do projeto (porta 3307)...'
     $dataDir = Join-Path $PSScriptRoot '.runtime\mysql\data'
     $logFile = Join-Path $PSScriptRoot '.runtime\mysql\server.log'
-    Start-Process -FilePath $mysql -WindowStyle Hidden -ArgumentList @('--no-defaults',('"--basedir='+(Split-Path (Split-Path $mysql))+'"'),('"--datadir='+$dataDir+'"'),'--port=3307','--bind-address=127.0.0.1','--mysqlx=0',('"--log-error='+$logFile+'"')) | Out-Null
+    # A porta pode fechar antes de o MySQL terminar de liberar os arquivos.
+    # Esperar o processo anterior evita iniciar duas instancias sobre os mesmos dados.
+    for ($attempt=0; $attempt -lt 30; $attempt++) {
+        $previous = @(Get-CimInstance Win32_Process -Filter "name='mysqld.exe'" | Where-Object { $_.CommandLine -and $_.CommandLine.Contains($dataDir) })
+        if (-not $previous.Count -or (Get-NetTCPConnection -LocalPort 3307 -State Listen -ErrorAction SilentlyContinue)) { break }
+        Start-Sleep -Milliseconds 500
+    }
+    if (-not (Get-NetTCPConnection -LocalPort 3307 -State Listen -ErrorAction SilentlyContinue)) {
+        if ($previous.Count) { throw 'O MySQL separado ainda esta encerrando ou iniciando. Aguarde e tente novamente.' }
+        Start-Process -FilePath $mysql -WindowStyle Hidden -ArgumentList @('--no-defaults',('"--basedir='+(Split-Path (Split-Path $mysql))+'"'),('"--datadir='+$dataDir+'"'),'--port=3307','--bind-address=127.0.0.1','--mysqlx=0',('"--log-error='+$logFile+'"')) | Out-Null
+    }
     $ready=$false
     for ($attempt=0; $attempt -lt 30; $attempt++) {
         if (Get-NetTCPConnection -LocalPort 3307 -State Listen -ErrorAction SilentlyContinue) { $ready=$true; break }
