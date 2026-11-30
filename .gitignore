@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Aplicacao local
+.venv/
+.runtime/
+node_modules/
+frontend/dist/
+backend/.env
+.env
+__pycache__/
+*.pyc
