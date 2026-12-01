@@ -8,18 +8,16 @@ ROOT = Path(__file__).resolve().parent
 load_dotenv(ROOT / ".env")
 
 
-def config(database=True):
-    result = dict(
+def config():
+    return dict(
         host=os.getenv("DB_HOST", "127.0.0.1"),
         port=int(os.getenv("DB_PORT", "3306")),
         user=os.getenv("DB_USER", "root"),
         password=os.getenv("DB_PASSWORD", ""),
+        database=os.getenv("DB_NAME", "livraria"),
         charset="utf8mb4",
         connection_timeout=5,
     )
-    if database:
-        result["database"] = os.getenv("DB_NAME", "livraria")
-    return result
 
 
 @contextmanager

@@ -78,12 +78,6 @@ def unavailable(exc):
     ), 503
 
 
-@app.get("/api/health")
-def health():
-    result = query("SELECT DATABASE() AS banco, VERSION() AS versao")
-    return respond({"status": "ok", **result[0]})
-
-
 @app.get("/api/resumo")
 def summary():
     return respond(
@@ -95,19 +89,16 @@ def summary():
     )
 
 
-def publications(category=None, published=None):
+def publications():
     # Total do NYT para comparar com os participantes cadastrados.
     provenance = json.loads((Path(__file__).parent / "dados/publicacoes_nyt.json").read_text(encoding="utf-8"))
     totals = {(p["nome_lista"], p["data_publicacao"]): p["total_fonte"] for p in provenance}
-    where = "WHERE b.nome_lista=%s AND b.data_publicacao=%s" if category is not None else ""
     rows = query(
-        f"""SELECT b.nome_lista,b.data_publicacao,b.data_vendas,COUNT(ll.id_livro) AS participantes
+        """SELECT b.nome_lista,b.data_publicacao,b.data_vendas,COUNT(ll.id_livro) AS participantes
         FROM Lista_Bestseller b
         LEFT JOIN Livro_Lista ll ON ll.nome_lista=b.nome_lista AND ll.data_publicacao=b.data_publicacao
-        {where}
         GROUP BY b.nome_lista,b.data_publicacao,b.data_vendas
-        ORDER BY b.data_publicacao DESC,b.nome_lista""",
-        (category, published) if category is not None else (),
+        ORDER BY b.data_publicacao DESC,b.nome_lista"""
     )
     for row in rows:
         row["total_fonte"] = totals.get((row["nome_lista"], row["data_publicacao"].isoformat()))
@@ -131,9 +122,6 @@ def options():
                 )
             ],
             "publicacoes": publications(),
-            "assuntos": query(
-                "SELECT id_assunto,nome FROM Assunto ORDER BY nome LIMIT 250"
-            ),
         }
     )
 
@@ -145,24 +133,20 @@ def books():
     lang = text_arg("idioma", maximum=50)
     if mode == "assunto":
         rows = saved("03_assuntos.sql", ("%" + term + "%",))
-        source = 3
     elif mode == "idioma":
         if not lang:
             raise ValueError("Escolha um idioma.")
         rows = saved("04_idiomas.sql", (lang,))
-        source = 4
     elif mode == "avaliados":
         rows = saved("05_avaliados.sql")
-        source = 5
     elif mode == "todos":
         rows = query(
             "SELECT id_livro,titulo FROM Livro WHERE titulo LIKE %s ORDER BY titulo,id_livro",
             ("%" + term + "%",),
         )
-        source = None
     else:
         raise ValueError("Modo de consulta invalido.")
-    return respond({"items": enrich(rows), "total": len(rows), "consulta": source})
+    return respond({"items": enrich(rows), "total": len(rows)})
 
 
 @app.get("/api/rankings")
@@ -173,14 +157,12 @@ def rankings():
         raise ValueError("Escolha a categoria e a publicacao.")
     date.fromisoformat(published)
     rows = saved("01_rankings.sql", (category, published))
-    publication = publications(category, published)
-    return respond({"items": enrich(rows), "total": len(rows), "consulta": 1,
-                    "publicacao": publication[0] if publication else None})
+    return respond({"items": enrich(rows), "total": len(rows)})
 
 
 @app.get("/api/autores")
 def authors():
-    return respond({"items": saved("02_autores.sql"), "consulta": 2})
+    return respond({"items": saved("02_autores.sql")})
 
 
 @app.get("/api/autor/livros")
@@ -224,7 +206,7 @@ def detail():
 def related():
     ident = work_id()
     rows = saved("06_relacionados.sql", (ident, ident))
-    return respond({"items": enrich(rows), "total": len(rows), "consulta": 6})
+    return respond({"items": enrich(rows), "total": len(rows)})
 
 
 @app.get("/")
