@@ -1,0 +1,100 @@
+[
+  {
+    "nome_lista": "hardcover-fiction",
+    "data_publicacao": "2020-10-25",
+    "total_fonte": 15,
+    "source_url": "https://api.nytimes.com/svc/books/v3/lists/2020-10-25/hardcover-fiction.json?offset=0",
+    "retrieved_at_utc": "2026-11-30T22:59:59.371950+00:00"
+  },
+  {
+    "nome_lista": "hardcover-nonfiction",
+    "data_publicacao": "2020-10-25",
+    "total_fonte": 15,
+    "source_url": "https://api.nytimes.com/svc/books/v3/lists/2020-10-25/hardcover-nonfiction.json?offset=0",
+    "retrieved_at_utc": "2026-11-30T23:00:12.385003+00:00"
+  },
+  {
+    "nome_lista": "hardcover-fiction",
+    "data_publicacao": "2024-10-27",
+    "total_fonte": 15,
+    "source_url": "https://api.nytimes.com/svc/books/v3/lists/2024-10-27/hardcover-fiction.json?offset=0",
+    "retrieved_at_utc": "2026-11-30T22:59:33.305886+00:00"
+  },
+  {
+    "nome_lista": "hardcover-nonfiction",
+    "data_publicacao": "2024-10-27",
+    "total_fonte": 15,
+    "source_url": "https://api.nytimes.com/svc/books/v3/lists/2024-10-27/hardcover-nonfiction.json?offset=0",
+    "retrieved_at_utc": "2026-11-30T22:59:46.232800+00:00"
+  },
+  {
+    "nome_lista": "hardcover-fiction",
+    "data_publicacao": "2026-09-27",
+    "total_fonte": 15,
+    "source_url": "https://api.nytimes.com/svc/books/v3/lists/2026-09-27/hardcover-fiction.json?offset=0",
+    "retrieved_at_utc": "2026-11-01T00:33:16.992187+00:00"
+  },
+  {
+    "nome_lista": "hardcover-nonfiction",
+    "data_publicacao": "2026-09-27",
+    "total_fonte": 15,
+    "source_url": "https://api.nytimes.com/svc/books/v3/lists/2026-09-27/hardcover-nonfiction.json?offset=0",
+    "retrieved_at_utc": "2026-11-01T00:35:17.400126+00:00"
+  },
+  {
+    "nome_lista": "hardcover-fiction",
+    "data_publicacao": "2026-10-04",
+    "total_fonte": 15,
+    "source_url": "https://api.nytimes.com/svc/books/v3/lists/2026-10-04/hardcover-fiction.json?offset=0",
+    "retrieved_at_utc": "2026-11-01T00:34:00.486517+00:00"
+  },
+  {
+    "nome_lista": "hardcover-nonfiction",
+    "data_publicacao": "2026-10-04",
+    "total_fonte": 15,
+    "source_url": "https://api.nytimes.com/svc/books/v3/lists/2026-10-04/hardcover-nonfiction.json?offset=0",
+    "retrieved_at_utc": "2026-11-01T00:35:56.025859+00:00"
+  },
+  {
+    "nome_lista": "hardcover-fiction",
+    "data_publicacao": "2026-10-11",
+    "total_fonte": 15,
+    "source_url": "https://api.nytimes.com/svc/books/v3/lists/2026-10-11/hardcover-fiction.json?offset=0",
+    "retrieved_at_utc": "2026-11-01T00:34:13.473056+00:00"
+  },
+  {
+    "nome_lista": "hardcover-nonfiction",
+    "data_publicacao": "2026-10-11",
+    "total_fonte": 15,
+    "source_url": "https://api.nytimes.com/svc/books/v3/lists/2026-10-11/hardcover-nonfiction.json?offset=0",
+    "retrieved_at_utc": "2026-11-01T00:36:21.250989+00:00"
+  },
+  {
+    "nome_lista": "hardcover-fiction",
+    "data_publicacao": "2026-10-18",
+    "total_fonte": 15,
+    "source_url": "https://api.nytimes.com/svc/books/v3/lists/2026-10-18/hardcover-fiction.json?offset=0",
+    "retrieved_at_utc": "2026-11-01T00:34:29.108477+00:00"
+  },
+  {
+    "nome_lista": "hardcover-nonfiction",
+    "data_publicacao": "2026-10-18",
+    "total_fonte": 15,
+    "source_url": "https://api.nytimes.com/svc/books/v3/lists/2026-10-18/hardcover-nonfiction.json?offset=0",
+    "retrieved_at_utc": "2026-11-01T00:36:34.285305+00:00"
+  },
+  {
+    "nome_lista": "hardcover-fiction",
+    "data_publicacao": "2026-10-25",
+    "total_fonte": 15,
+    "source_url": "https://api.nytimes.com/svc/books/v3/lists/2026-10-25/hardcover-fiction.json?offset=0",
+    "retrieved_at_utc": "2026-11-30T22:41:46.195079+00:00"
+  },
+  {
+    "nome_lista": "hardcover-nonfiction",
+    "data_publicacao": "2026-10-25",
+    "total_fonte": 15,
+    "source_url": "https://api.nytimes.com/svc/books/v3/lists/2026-10-25/hardcover-nonfiction.json?offset=0",
+    "retrieved_at_utc": "2026-11-30T22:41:59.079561+00:00"
+  }
+]
