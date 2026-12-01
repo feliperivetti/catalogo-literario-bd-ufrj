@@ -1,4 +1,4 @@
--- MySQL >= 8.0.16. Executar em banco NOVO; parar no primeiro erro.
+-- MySQL 8.0.16+. Execute em um banco novo.
 SET NAMES utf8mb4;
 CREATE DATABASE livraria CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE livraria;
@@ -79,7 +79,6 @@ CREATE TABLE Livro_Assunto (
         ON UPDATE CASCADE
 ) ENGINE=InnoDB;
 
--- Modelo fisico complementar. A lista e uma publicacao de uma categoria em uma data.
 CREATE TABLE Lista_Bestseller (
     nome_lista VARCHAR(100) NOT NULL,
     data_publicacao DATE NOT NULL,

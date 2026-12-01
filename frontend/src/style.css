@@ -1553,7 +1553,6 @@ td {
     scroll-behavior: auto !important;
   }
 }
-/* Legibilidade e navegacao da colecao em telas menores. */
 body {
   font-size: 16px;
 }
@@ -1704,7 +1703,6 @@ select {
   }
 }
 
-/* Navegacao das publicacoes e classificacao original do NYT. */
 .ranking-intro {
   display: flex;
   align-items: center;
