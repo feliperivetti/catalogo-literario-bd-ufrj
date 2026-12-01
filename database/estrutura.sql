@@ -1,4 +1,3 @@
--- MySQL 8.0.16+. Execute em um banco novo.
 SET NAMES utf8mb4;
 CREATE DATABASE livraria CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE livraria;
