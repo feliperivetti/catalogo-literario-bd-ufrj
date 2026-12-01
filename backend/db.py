@@ -42,5 +42,4 @@ def query(sql, params=()):
 
 
 def saved(name, params=()):
-    # Nomes definidos pelo servidor; o cliente nunca escolhe um arquivo SQL.
     return query((ROOT / "consultas" / name).read_text(encoding="utf-8"), params)

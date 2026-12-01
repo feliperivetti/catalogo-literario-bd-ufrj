@@ -31,7 +31,7 @@ export function dateLabel(value) {
     [, year, month, day] = match;
   } else if ((match = /^(\d{1,2})[/.](\d{1,2})[/.](\d{4})$/.exec(text))) {
     [, day, month, year] = match;
-    // Preserve day/month order unless the value is unambiguously month/day.
+    // Datas numericas usam dia/mes por padrao.
     if (Number(month) > 12 && Number(day) <= 12) [day, month] = [month, day];
   } else {
     const normalized = text.toLocaleLowerCase("pt-BR").replace(/[,.]/g, "");

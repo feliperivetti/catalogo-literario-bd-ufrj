@@ -1,5 +1,3 @@
-"""API de leitura. Todas as respostas de catalogo sao obtidas do MySQL."""
-
 import logging
 import json
 from datetime import date, datetime
@@ -98,7 +96,7 @@ def summary():
 
 
 def publications(category=None, published=None):
-    # O total da fonte vem das respostas coletadas; a contagem vem do MySQL em uso.
+    # Total do NYT para comparar com os participantes cadastrados.
     provenance = json.loads((Path(__file__).parent / "dados/publicacoes_nyt.json").read_text(encoding="utf-8"))
     totals = {(p["nome_lista"], p["data_publicacao"]): p["total_fonte"] for p in provenance}
     where = "WHERE b.nome_lista=%s AND b.data_publicacao=%s" if category is not None else ""

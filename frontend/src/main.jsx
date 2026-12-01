@@ -145,7 +145,7 @@ function DataState({ state, children, cards = false }) {
         {state.error}
       </Notice>
     );
-  // Consultas dependentes podem estar aguardando os filtros iniciais.
+  // Aguarda os filtros iniciais.
   if (state.data == null) return <Loading cards={cards} />;
   return children(state.data);
 }
